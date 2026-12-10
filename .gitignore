@@ -1,2 +1,4 @@
 build/*
 cubebraiddoc/*
+.docs-venv
+.docs-venv/*
