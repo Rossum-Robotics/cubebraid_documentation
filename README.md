@@ -96,3 +96,7 @@ sudo systemctl status cubebraiddoc.service
 # 浏览器访问
 http://localhost:8000
 ```
+
+## 在线文档管理后台
+
+新增 Ubuntu Web 管理及 GitHub 双向同步，详见 [部署指南](DEPLOY.md)。
