@@ -211,6 +211,124 @@ button.primary:hover{background:var(--brand-red-dark);border-color:var(--brand-r
 
 /* Security/UI state: hidden panels must never be overridden by layout display rules. */
 [hidden]{display:none!important}
+
+/* ===== CubeBraid Workbench 2.0: hierarchy, density and workspace ergonomics ===== */
+:root{
+ --brand-red:#d92332;--brand-red-dark:#b91c2a;--brand-green:#79bd00;
+ --bg:#f2f4f7;--surface:#fff;--line:#e5e9ef;--text:#202a38;--muted:#7d8998;
+ --shadow:0 2px 8px rgba(20,35,55,.035);--radius:11px;
+}
+html,body{background:#f2f4f7;color:#202a38}
+.topbar{height:60px;padding:0 28px;box-shadow:0 1px 0 #e8ebf0;background:#fff}
+.brand-mark.brand-logo{width:36px;height:36px}
+.top-actions{font-size:12px}
+#work{
+ max-width:1920px;width:100%;grid-template-columns:276px minmax(0,1fr);
+ gap:16px;padding:16px 20px 24px;min-height:calc(100vh - 60px);align-items:start
+}
+.panel{border:1px solid #e7ebf0;border-radius:11px;box-shadow:0 2px 7px rgba(24,39,60,.025)}
+.sidebar{height:calc(100vh - 92px);min-height:520px;position:sticky;top:76px;border-radius:11px}
+.sidebar-head{padding:18px 16px 13px}
+.sidebar-title{font-size:14px;color:#263346}
+.sidebar-caption{font-size:11px;color:#8b96a4}
+#filter{height:38px;margin-top:13px;border-color:#e4e8ee;background:#f8f9fb}
+#tree{padding:8px;scrollbar-width:thin}
+#tree button{position:relative;padding:8px 9px;margin:2px 0;font-size:11.5px;line-height:1.45;border-radius:6px;color:#5e6b7c}
+#tree button:focus{background:#fff3f3;border-color:#f3d1d4;color:#bd1e2c}
+.sidebar-foot{background:#fafbfc;color:#98a2af}
+.workspace{gap:12px}
+.workspace-head{padding:15px 19px;border-left:3px solid var(--brand-red);min-height:67px}
+.workspace-title{font-size:16px;letter-spacing:.1px}
+.workspace-subtitle{font-size:11px;color:#8994a2}
+#status{font-size:11px;color:#687587;text-align:right;max-width:50%;overflow-wrap:anywhere}
+.status-pill{font-size:10px;padding:5px 9px}
+.product-overview{
+ grid-template-columns:minmax(260px,1.65fr) repeat(4,minmax(115px,.7fr));
+ border-radius:11px;box-shadow:var(--shadow);min-height:86px
+}
+.overview-intro{padding:14px 18px;gap:5px}
+.overview-kicker{font-size:9px;letter-spacing:1.6px;font-weight:800}
+.overview-intro strong{font-size:13px;line-height:1.5}
+.overview-intro span{font-size:10px}
+.overview-metric{padding:12px 15px}
+.overview-metric strong{font-size:24px;letter-spacing:-.5px}
+.overview-metric small{font-size:10px;line-height:1.4}
+.editor-panel{padding:18px;gap:13px;min-height:0;border-radius:11px}
+.editor-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-title{font-size:14px;font-weight:750;color:#263346}
+.section-caption{font-size:10.5px;color:#8a95a3;margin-top:3px}
+.editor-mode{font-size:10px;color:#8591a0;background:#f5f7fa;border:1px solid #e9edf2;border-radius:5px;padding:5px 8px;white-space:nowrap}
+.file-row{gap:8px}
+#path{height:40px;border-color:#e0e5ec;background:#fbfcfd;font-size:11.5px;padding:0 12px}
+.file-row button{height:38px;padding:0 13px;font-size:11px}
+button{border-radius:6px;border-color:#dfe4eb;color:#536174;padding:7px 11px;font-size:11px}
+button:hover{border-color:#e4a2a8;background:#fff7f7;color:#b91c2a}
+button.primary{background:var(--brand-red);border-color:var(--brand-red);color:#fff}
+button.primary:hover{background:var(--brand-red-dark);border-color:var(--brand-red-dark);color:#fff}
+button.danger{color:#c04b55;background:#fff;border-color:#f0dadd}
+.toolbar{display:flex;align-items:center;gap:7px;padding:0 0 11px;border-bottom:1px solid #edf0f4}
+.toolbar-label{font-size:10px;color:#8c97a5;font-weight:650;margin-right:3px}
+.toolbar button{font-size:10.5px;padding:6px 10px}
+.editor-wrap{min-height:0;height:clamp(390px,54vh,690px);gap:10px}
+.editor-area{border:1px solid #dfe5ed;border-radius:8px;box-shadow:inset 0 1px 2px rgba(20,35,55,.025)}
+#editor,#monaco{height:100%;min-height:390px}
+#editor{padding:18px;font-size:12.5px;line-height:1.7}
+#monaco{height:100%}
+#live{height:100%;min-height:390px;border-radius:8px}
+.upload-row{display:flex;gap:12px;padding:11px 13px;background:#fafbfc;border:1px solid #edf0f4;border-radius:8px}
+.upload-copy{display:flex;flex-direction:column;gap:2px;min-width:190px}
+.upload-copy strong{font-size:11px;color:#48566a}
+.upload-copy span{font-size:10px;color:#929dab}
+#upload{flex:1;max-width:none;font-size:11px;align-self:center}
+.upload-row button{white-space:nowrap}
+.operation-area{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding-top:2px}
+.operation-group{border:1px solid #edf0f4;border-radius:8px;padding:10px 11px;background:#fff;min-width:0}
+.operation-label{font-size:10px;color:#8b96a4;font-weight:700;margin:0 0 8px 2px;letter-spacing:.3px}
+.action-row{display:flex;flex-wrap:wrap;gap:6px}
+.action-row button{font-size:10.5px;padding:7px 9px;white-space:nowrap}
+.log-panel{border:1px solid #e8ecf1;border-radius:8px;background:#fafbfd;overflow:hidden}
+.log-panel summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:10px 13px;user-select:none}
+.log-panel summary::-webkit-details-marker{display:none}
+.log-title{font-size:11px;font-weight:700;color:#536174}
+.log-hint{font-size:10px;color:#98a2af}
+.log-expand{margin-left:auto;font-size:10px;color:#8995a4}
+.log-expand:after{content:"＋"}
+.log-panel[open] .log-expand:after{content:"－"}
+#result{margin:0 9px 9px;min-height:72px;max-height:190px;padding:11px 13px;background:#182638;color:#c7d3e1;border-radius:6px;font-size:10px;line-height:1.6}
+#result:empty{display:none}
+@media(max-width:1250px){
+ #work{grid-template-columns:245px minmax(0,1fr);padding:13px;gap:12px}
+ .product-overview{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .overview-intro{grid-column:1/-1;border-bottom:1px solid #edf0f3}
+ .overview-metric:first-of-type{border-left:0}
+ .operation-area{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+ #work{display:flex;flex-direction:column}
+ .sidebar{position:static;width:100%;height:280px;min-height:220px}
+ .workspace{width:100%}
+ .editor-wrap{height:480px}
+}
+@media(max-width:600px){
+ .topbar{height:56px;padding:0 13px}
+ #work{padding:10px;min-height:calc(100vh - 56px)}
+ .workspace-head{align-items:flex-start;flex-direction:column}
+ #status{max-width:100%;text-align:left}
+ .product-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-intro{grid-column:1/-1}
+ .overview-metric{border-top:1px solid #edf0f3}
+ .file-row{flex-wrap:wrap}
+ #path{flex-basis:100%}
+ .file-row button{flex:1}
+ .editor-panel{padding:12px}
+ .editor-wrap{height:440px}
+ .upload-row{flex-wrap:wrap}
+ .upload-copy{width:100%}
+ #upload{min-width:0;width:100%}
+ .operation-area{grid-template-columns:1fr}
+ .action-row button{flex:1}
+}
+
 </style>
 </head>
 <body>
@@ -288,6 +406,10 @@ button.primary:hover{background:var(--brand-red-dark);border-color:var(--brand-r
       <div class="overview-metric"><strong>+50<span>%</span></strong><small>装卸效率提升（以上）</small></div>
     </section>
     <section class="panel editor-panel">
+      <div class="editor-section-head">
+        <div><div class="section-title">文档编辑器</div><div class="section-caption">编辑当前文档内容，保存为草稿后可预览或发布</div></div>
+        <span class="editor-mode">RST / Markdown · 在线编辑</span>
+      </div>
       <div class="file-row">
         <input id="path" placeholder="选择左侧文件，或输入新文件路径">
         <button class="primary" onclick="save()">保存草稿 / 新建</button>
@@ -295,25 +417,39 @@ button.primary:hover{background:var(--brand-red-dark);border-color:var(--brand-r
         <button onclick="discard()">撤销草稿</button>
       </div>
       <div class="toolbar">
+        <span class="toolbar-label">编辑工具</span>
         <button onclick="rich()">格式工具</button><button onclick="dual()">双栏预览</button><button onclick="diffView()">差异</button><button onclick="conflictView()">冲突</button><button onclick="moveFile()">移动 / 重命名</button>
       </div>
       <div class="editor-wrap">
-        <div class="editor-area"><textarea id="editor" spellcheck="false" aria-label="文档编辑器"></textarea><div id="monaco"></div></div>
+        <div class="editor-area"><textarea id="editor" spellcheck="false" aria-label="文档编辑器" placeholder="从左侧选择一个文档开始编辑。保存后将进入草稿，不会自动发布。"></textarea><div id="monaco"></div></div>
         <iframe id="live" title="文档实时预览" sandbox="allow-scripts" style="display:none"></iframe>
       </div>
-      <div class="upload-row"><input type="file" id="upload"><button onclick="uploadFile()">上传至指定路径</button><span style="font-size:11px;color:#8290a3">支持向仓库添加文档及资源文件</span></div>
-      <div class="action-row">
-        <button onclick="preview()">构建预览</button>
-        <button class="primary" onclick="publish()">正式发布 + GitHub</button>
-        <button onclick="sync()">拉取远程 / 重试</button>
-        <button onclick="history()">Git 历史</button>
-        <button onclick="rollback()">历史恢复</button>
-        <button onclick="versions()">SDK 版本</button>
-        <button onclick="users()">用户管理</button>
-        <button onclick="pr()">提交审核 PR</button>
-        <button onclick="logout()">退出登录</button>
+      <div class="upload-row"><div class="upload-copy"><strong>资源上传</strong><span>将图片、附件或其他资源添加到当前文档仓库</span></div><input type="file" id="upload"><button onclick="uploadFile()">选择并上传</button></div>
+      <div class="operation-area">
+        <div class="operation-group">
+          <div class="operation-label">构建与发布</div>
+          <div class="action-row">
+            <button onclick="preview()">构建预览</button>
+            <button class="primary" onclick="publish()">正式发布 + GitHub</button>
+            <button onclick="sync()">拉取远程 / 重试</button>
+            <button onclick="pr()">提交审核 PR</button>
+          </div>
+        </div>
+        <div class="operation-group secondary-operations">
+          <div class="operation-label">版本与系统管理</div>
+          <div class="action-row">
+            <button onclick="history()">Git 历史</button>
+            <button onclick="rollback()">历史恢复</button>
+            <button onclick="versions()">SDK 版本</button>
+            <button onclick="users()">用户管理</button>
+            <button onclick="logout()">退出登录</button>
+          </div>
+        </div>
       </div>
-      <pre id="result" aria-live="polite"></pre>
+      <details class="log-panel">
+        <summary><span class="log-title">运行日志</span><span class="log-hint">查看同步、构建与发布记录</span><span class="log-expand">展开日志</span></summary>
+        <pre id="result" aria-live="polite"></pre>
+      </details>
     </section>
   </section>
 </main>
