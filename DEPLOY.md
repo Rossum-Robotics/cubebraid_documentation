@@ -44,3 +44,13 @@ sudo systemctl enable --now cubebraiddoc-admin.service cubebraiddoc-sync.timer
 SDK 版本从已发布历史提交构建独立静态站点 `/versions/<name>/index.html`，版本目录需备份；当前不自动同步版本清单到 GitHub。
 
 PR 功能需安装 GitHub CLI (`gh`)，以服务用户配置独立认证及仓库访问权限。后台创建审核分支和 PR，审核及合并在 GitHub 完成；合并后定时同步正式站点，草稿需人工核对后清理。当前未强制所有发布走 PR，受保护分支应在 GitHub 配置规则。禁止向不可信人员开放后台；构建隔离仍需完善。
+
+
+## 管理后台 UI 专业化界面升级
+
+本项目管理后台采用独立前端页面 `admin/index.html`。界面升级包的覆盖、备份、重启、验收和回滚步骤见 `UPDATE_UI_GUIDE.md`。该 UI 升级不改变后端 API、数据库、Gunicorn 监听端口、FRP 映射或 VPS Nginx 配置。
+
+
+## 品牌界面更新
+
+管理后台 CubeBraid 品牌标识与登录页产品介绍的更新步骤见 [`UPDATE_BRAND_GUIDE.md`](UPDATE_BRAND_GUIDE.md)。本次仅需替换 `admin/index.html`，无需变更 FRP 或 VPS Nginx。

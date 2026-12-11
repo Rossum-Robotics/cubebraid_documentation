@@ -19,6 +19,12 @@ class TestAdmin(unittest.TestCase):
   self.assertIn('/preview/<token>/<path:p>',rules)
   self.assertIn('/versions/<name>/<path:p>',rules)
   self.assertIn('/',rules)
+ def test_admin_ui_shell(self):
+  response=manage.app.test_client().get('/admin/')
+  self.assertEqual(response.status_code,200)
+  page=response.get_data(as_text=True)
+  for marker in ['login-card','login-form','workspace','sidebar','editor-panel','id="name"','id="pw"','id="editor"','id="monaco"']:
+   self.assertIn(marker,page)
  def test_rst(self):
   with self.assertRaises(ValueError): manage.safe_rst(b'.. raw:: html')
 if __name__=='__main__': unittest.main()

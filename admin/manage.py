@@ -165,6 +165,9 @@ def preview_file(token,p):
 def history(): return jsonify(text=git('log','-30','--format=%h %ad %s','--date=short',current(),'--','source'))
 @app.post('/api/logout')
 def logout(): session.clear(); return jsonify(ok=True)
+@app.get('/admin/assets/<path:p>')
+def admin_assets(p):
+ return send_from_directory(Path(__file__).parent/'assets',p)
 @app.get('/admin/vendor/<path:p>')
 def vendor(p): return send_from_directory(Path(__file__).parent/'vendor',p)
 @app.get('/admin/')
