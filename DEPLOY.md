@@ -1,7 +1,7 @@
 # CubeBraid 文档管理后台部署指南
 
 ## 1. 安装前
-Ubuntu，Python 3.11+（含 venv）、Git、Nginx。使用专用非 root 服务用户，备份原仓库、网站和 systemd 配置。原 Sphinx 文件与 GitHub Actions 保留。此 ZIP 不包含 .git：请将新增 admin/、deploy/、DEPLOY.md、tests/ 及 .gitignore 修改合并到原 Git clone，审核后提交推送；不要重新初始化远程历史。服务器需要访问 GitHub 和 Python 包源。
+Ubuntu，Python 3.11+（含 venv）、Git。使用专用非 root 服务用户，备份原仓库、网站和 systemd 配置。Ubuntu 本地不需要新增或调整 Nginx；本项目的 Gunicorn 同时提供正式文档和管理后台。原 Sphinx 文件与 GitHub Actions 保留。此 ZIP 不包含 .git：请将新增 admin/、deploy/、DEPLOY.md、tests/ 及 .gitignore 修改合并到原 Git clone，审核后提交推送；不要重新初始化远程历史。服务器需要访问 GitHub 和 Python 包源。
 
 ## 2. GitHub
 以服务用户生成专用 SSH key：`ssh-keygen -t ed25519 -f ~/.ssh/cubebraid_docs`，将公钥添加到文档仓库 Settings / Deploy keys，允许写入。配置 ~/.ssh/config 指定 IdentityFile、IdentitiesOnly yes，核验 GitHub SSH 主机指纹后测试 git fetch origin。确保 origin 指向实际文档仓库而非 SDK 仓库。后台默认 main，必须允许服务身份正常推送；保护分支需要另行实现 PR 审批流程，本版本不绕过保护。
@@ -13,7 +13,7 @@ Ubuntu，Python 3.11+（含 venv）、Git、Nginx。使用专用非 root 服务�
 bash deploy/install.sh
 sudoedit /etc/cubebraiddoc-admin.env
 ```
-设置 DOCS_BRANCH 为实际分支；DOCS_HTTPS=1 用于 HTTPS。仅本机 SSH 隧道测试可暂设 0，禁止明文公网登录。
+设置 DOCS_BRANCH 为实际分支；DOCS_HTTPS=1 用于 HTTPS。正式公网访问必须保持 1；VPS 负责 HTTPS 终止并通过 FRP 转发到 Ubuntu 本机 Gunicorn。
 
 创建用户（以下通过 sudo 读取 root-only 环境，再切换回服务用户）：
 
@@ -24,7 +24,7 @@ sudo systemctl enable --now cubebraiddoc-admin.service cubebraiddoc-sync.timer
 ```
 命令须在仓库根目录运行。用户角色 admin/editor/viewer，密码交互输入。仅允许可信任的内部维护人员编辑：Sphinx 扩展和 RST 并非针对不可信输入设计，本版本仅有基础指令过滤，尚无完整沙箱。建议专用低权限账号、隔离主机、限制网络和访问范围。
 
-将 deploy/nginx.conf.example 内容合入已有 HTTPS server block，先 `sudo nginx -t` 再 reload。访问 `/admin/`，正式文档 `/`。确认新站点正常后再停用旧静态服务；原 8000 服务不自动停止。测试可使用 SSH 隧道映射 8001。日志：`journalctl -u cubebraiddoc-admin -u cubebraiddoc-sync`。
+服务端口与现有 FRP 保持一致：Gunicorn 监听 Ubuntu 本机 `127.0.0.1:1726`，FRPC 保持 `local_ip=127.0.0.1`、`local_port=1726`、`remote_port=2726`，无需新增 FRP 映射。该 Gunicorn 应用同时处理正式文档 `/` 和管理后台 `/admin/`，以及 `/admin/vendor/`、`/api/`、`/preview/`、`/versions/`。VPS 的 `docs.xyzrpy.com` Nginx 继续将请求转发至 `127.0.0.1:2726`；将 `deploy/vps-docs-nginx-location.conf.example` 中的专用路径规则合并到 VPS 对应 HTTPS server 块，原有 `location /` 保持不变。VPS 执行 `sudo nginx -t && sudo systemctl reload nginx`。Ubuntu 本地无需 Nginx 配置。访问 `https://docs.xyzrpy.com/admin/`，正式文档访问 `/`。切换时先用 `sudo ss -lntp | grep ':1726'` 确认当前占用进程；若旧文档服务已占用 1726，先按其原有 systemd 服务名停止旧服务，再启动 `cubebraiddoc-admin.service`，避免端口冲突。FRPC 配置不变，短暂切换期间网站可能不可访问，待新服务监听 1726 后立即验收。日志：`journalctl -u cubebraiddoc-admin -u cubebraiddoc-sync`。
 
 ## 4. 使用
 选择 RST 路径编辑或输入新路径，保存草稿；图片/PDF/代码通过上传。目录顺序直接编辑对应 RST 的 toctree。移动/重命名通过新建与删除组合，并手动更新引用。预览会执行完整 Sphinx 构建。管理员点击正式发布，后台 fetch、检查草稿基线、构建、commit、push、切换发布目录。远程每 60 秒检查，构建成功才切换。GitHub 不可达时保留草稿或待发布提交。Git 历史可查看，恢复历史内容目前通过 Git 外部操作后自动拉取。冲突时不覆盖远程：备份草稿文本、撤销冲突草稿、重新读取已同步版本并合并；待推送提交冲突需服务管理员手工协调，不能强推。后台暂不支持 PR、可视化冲突合并、SDK 多版本独立站点、富文本编辑、自动目录重构或在线用户管理。

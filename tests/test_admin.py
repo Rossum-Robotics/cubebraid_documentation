@@ -11,6 +11,14 @@ class TestAdmin(unittest.TestCase):
    with self.assertRaises(ValueError): manage.pathcheck(p)
  def test_auth(self):
   self.assertEqual(manage.app.test_client().get('/api/status').status_code,401)
+ def test_unified_site_routes(self):
+  rules={rule.rule for rule in manage.app.url_map.iter_rules()}
+  self.assertIn('/admin/',rules)
+  self.assertIn('/admin/vendor/<path:p>',rules)
+  self.assertIn('/api/status',rules)
+  self.assertIn('/preview/<token>/<path:p>',rules)
+  self.assertIn('/versions/<name>/<path:p>',rules)
+  self.assertIn('/',rules)
  def test_rst(self):
   with self.assertRaises(ValueError): manage.safe_rst(b'.. raw:: html')
 if __name__=='__main__': unittest.main()

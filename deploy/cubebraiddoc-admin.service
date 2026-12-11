@@ -1,12 +1,12 @@
 [Unit]
-Description=CubeBraid documentation admin
+Description=CubeBraid documentation website and admin
 After=network-online.target
 [Service]
 User=@USER@
 WorkingDirectory=@ROOT@
 EnvironmentFile=/etc/cubebraiddoc-admin.env
 Environment=DOCS_REPO=@ROOT@
-ExecStart=@ROOT@/.docs-venv/bin/gunicorn --workers 2 --timeout 1800 --bind 127.0.0.1:8001 --chdir @ROOT@/admin manage:app
+ExecStart=@ROOT@/.docs-venv/bin/gunicorn --workers 2 --timeout 1800 --bind 127.0.0.1:1726 --chdir @ROOT@/admin manage:app
 Restart=on-failure
 UMask=0077
 NoNewPrivileges=true
