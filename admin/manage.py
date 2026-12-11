@@ -99,13 +99,28 @@ def sync(actor='timer',publish=False,message=''):
   log(actor,'发布' if publish else '远程同步',sha); return sha
 @app.before_request
 def guard():
- if request.path.startswith('/api/') and request.endpoint!='login':
-  if not session.get('user'): abort(401)
-  with db() as c: user=c.execute('SELECT role FROM users WHERE name=?',(session['user'],)).fetchone()
-  if not user: session.clear(); abort(401)
-  session['role']=user['role']
-  if request.method!='GET' and not hmac.compare_digest(request.headers.get('X-CSRF',''),session.get('csrf','!')): abort(403)
-  if request.method!='GET' and request.endpoint!='logout' and session.get('role') not in ('admin','editor'): abort(403)
+ # Login is the only unauthenticated API operation. The admin HTML and its
+ # static assets remain public so the sign-in screen can load; all data APIs
+ # and every non-GET operation require an authenticated session.
+ if request.path.startswith('/api/') and request.endpoint == 'login':
+  return None
+ needs_auth = request.path.startswith('/api/') or request.method in ('POST', 'PUT', 'PATCH', 'DELETE')
+ if not needs_auth:
+  return None
+ if not session.get('user'):
+  abort(401)
+ with db() as c:
+  user=c.execute('SELECT role FROM users WHERE name=?',(session['user'],)).fetchone()
+ if not user:
+  session.clear()
+  abort(401)
+ session['role']=user['role']
+ if request.method in ('POST', 'PUT', 'PATCH', 'DELETE'):
+  if not hmac.compare_digest(request.headers.get('X-CSRF',''),session.get('csrf','!')):
+   abort(403)
+  if request.endpoint != 'logout' and session.get('role') not in ('admin','editor'):
+   abort(403)
+
 @app.errorhandler(Exception)
 def error(e):
  from werkzeug.exceptions import HTTPException
@@ -171,7 +186,11 @@ def admin_assets(p):
 @app.get('/admin/vendor/<path:p>')
 def vendor(p): return send_from_directory(Path(__file__).parent/'vendor',p)
 @app.get('/admin/')
-def admin(): return send_from_directory(Path(__file__).parent,'index.html')
+def admin():
+ r=send_from_directory(Path(__file__).parent,'index.html')
+ r.headers['Cache-Control']='no-store, no-cache, must-revalidate, max-age=0'
+ r.headers['Pragma']='no-cache'
+ return r
 @app.get('/')
 @app.get('/<path:p>')
 def public(p='index.html'):
